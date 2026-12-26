@@ -1,0 +1,44 @@
+# Additions and corrections to the theme list read from the MkDocs catalog.
+
+# Themes that ship with MkDocs itself and so are not in the catalog.
+builtin:
+  - theme: mkdocs
+    project: MkDocs (built-in)
+    repo: https://github.com/mkdocs/mkdocs
+  - theme: readthedocs
+    project: Read the Docs (built-in)
+    repo: https://github.com/mkdocs/mkdocs
+
+# Per-theme changes, keyed by theme name. Recognized keys:
+#   theme_name: the name MkDocs knows the theme by, when the catalog's differs
+#   install: pip requirement to use in place of the catalog's PyPI name
+#   requirements: extra pip requirements
+#   theme_options: merged into the `theme:` block of mkdocs.yml
+#   config: merged into the top level of mkdocs.yml
+overrides:
+  docskimmer:
+    install: git+https://github.com/hfagerlund/mkdocs-docskimmer
+
+  # Renamed upstream; the catalog still lists the old name.
+  zettelkasten-solarized-light:
+    theme_name: zettelkasten
+
+  # A single-page CV theme: it renders theme options, not the page content.
+  curriculum-vitae:
+    theme_options:
+      firstname: Kestrel
+      lastname: Sample
+      mail: kestrel@example.com
+      location: Nowhere
+      profile_picture: img/banner.svg
+      personnal_links:
+        github: https://example.com/
+        gitlab: https://example.com/
+      experiences:
+        - title: Task runner
+          description: Ran tasks, in order, without complaint.
+        - title: Sample content
+          description: Stood in for real documentation in a theme gallery.
+      schools:
+        - title: School of TOML
+          description: Studied tables and arrays of tables.
